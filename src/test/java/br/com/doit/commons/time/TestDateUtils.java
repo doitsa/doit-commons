@@ -16,6 +16,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.TimeZone;
 
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 
 import com.webobjects.foundation.NSTimestamp;
@@ -24,6 +26,22 @@ import com.webobjects.foundation.NSTimestamp;
  * @author <a href="mailto:hprange@gmail.com">Henrique Prange</a>
  */
 public class TestDateUtils {
+    private TimeZone previousTimeZone;
+
+    @Before
+    public void saveDefaultTimeZone() {
+        previousTimeZone = TimeZone.getDefault();
+    }
+
+    /**
+     * Restores the JVM default time zone so tests that change it don't leak into other test classes running in the
+     * same JVM.
+     */
+    @After
+    public void restoreDefaultTimeZone() {
+        TimeZone.setDefault(previousTimeZone);
+    }
+
     @Test
     public void createDateWithDefaultTimeZoneWhenConvertingFromLocalDate() throws Exception {
         LocalDate localDate = LocalDate.of(1983, 1, 7);
