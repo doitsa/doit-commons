@@ -7,11 +7,12 @@ import static org.junit.Assert.assertThat;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.joda.time.LocalDate;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -59,7 +60,7 @@ public class TestExcelImporter {
         assertThat(result.containsKey("CURRENCY"), is(true));
         assertThat(result.containsKey("BOOLEAN"), is(true));
 
-        NSTimestamp expectedDate = new NSTimestamp(new LocalDate(2014, 10, 10).toDateTimeAtStartOfDay().toDate());
+        NSTimestamp expectedDate = new NSTimestamp(LocalDate.of(2014, 10, 10).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli());
 
         assertThat(result.get("NAME"), is((Object) "John Doe"));
         assertThat(result.get("AMOUNT"), is((Object) 123));
@@ -80,7 +81,7 @@ public class TestExcelImporter {
         assertThat(result.containsKey("CURRENCY"), is(true));
         assertThat(result.containsKey("BOOLEAN"), is(true));
 
-        NSTimestamp expectedDate = new NSTimestamp(new LocalDate(2014, 10, 10).toDateTimeAtStartOfDay().toDate());
+        NSTimestamp expectedDate = new NSTimestamp(LocalDate.of(2014, 10, 10).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli());
 
         assertThat(result.get("NAME"), is((Object) "John Doe"));
         assertThat(result.get("AMOUNT"), is((Object) 123));
