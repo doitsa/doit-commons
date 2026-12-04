@@ -62,7 +62,6 @@ class Cells {
 
     static {
         BOOLEAN_MAPPING = new HashMap<>(8);
-
         BOOLEAN_MAPPING.put("true", true);
         BOOLEAN_MAPPING.put("yes", true);
         BOOLEAN_MAPPING.put("sim", true);
